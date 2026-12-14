@@ -38,10 +38,15 @@ class BasePage:
         if config.SLOW_MO > 0:
             time.sleep(config.SLOW_MO)
 
-    def type_text(self, locator, text: str):
-        element = self.find(locator)
-        element.clear()
-        element.send_keys(text)
+    def type_text(self, locator, text: str, retries: int = 3):
+        for attempt in range(1, retries + 1):
+            element = self.wait.until(EC.element_to_be_clickable(locator))
+            element.click()
+            element.clear()
+            element.send_keys(text)
+            if element.get_attribute("value") == text:
+                break
+            logger.warning(f"Attempt {attempt}/{retries}: value mismatch on {locator}, retrying")
         if config.SLOW_MO > 0:
             time.sleep(config.SLOW_MO)
 
