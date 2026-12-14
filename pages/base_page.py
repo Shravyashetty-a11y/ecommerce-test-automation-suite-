@@ -34,6 +34,7 @@ class BasePage:
 
     def click(self, locator):
         element = self.wait.until(EC.element_to_be_clickable(locator))
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
         element.click()
         if config.SLOW_MO > 0:
             time.sleep(config.SLOW_MO)
